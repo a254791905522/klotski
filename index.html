@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klotski - Classic Sliding Puzzle</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #F0F4F8;
+            color: #333;
+            line-height: 1.6;
+        }
+        .hero {
+            background: linear-gradient(135deg, #3D6D8A 0%, #5CB85C 50%, #A8E6E2 100%);
+            color: #fff;
+            text-align: center;
+            padding: 60px 20px 48px;
+        }
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        .hero h1 span { color: #F8C062; }
+        .hero .subtitle {
+            font-size: 20px;
+            color: #e0f4f2;
+            font-weight: 400;
+            margin-bottom: 24px;
+        }
+        .hero .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #ffe;
+        }
+
+        .screenshots-section {
+            padding: 48px 20px;
+            text-align: center;
+        }
+        .screenshots-section h2 {
+            font-size: 28px;
+            color: #3D6D8A;
+            margin-bottom: 32px;
+        }
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .screenshot-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .screenshot-card:hover { transform: translateY(-4px); }
+        .screenshot-card img {
+            width: 100%;
+            display: block;
+        }
+        .screenshot-card .label {
+            padding: 10px 14px;
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .features-section {
+            padding: 48px 20px;
+            background: #fff;
+        }
+        .features-section .inner {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .features-section h2 {
+            font-size: 28px;
+            color: #3D6D8A;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        @media (max-width: 600px) {
+            .features-grid { grid-template-columns: 1fr; }
+        }
+        .feature-item {
+            background: #f0faf8;
+            border: 1px solid #e0f4f2;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .feature-item h3 {
+            color: #3D6D8A;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+        .feature-item p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .description-section {
+            padding: 48px 20px;
+        }
+        .description-section .inner {
+            max-width: 720px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        .description-section h2 {
+            font-size: 24px;
+            color: #3D6D8A;
+            margin-bottom: 16px;
+        }
+        .description-section p {
+            margin-bottom: 14px;
+            color: #444;
+        }
+
+        .info-box {
+            background: #3D6D8A;
+            color: #fff;
+            padding: 36px 20px;
+            text-align: center;
+        }
+        .info-box h3 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: #A8E6E2;
+        }
+        .info-box .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .info-box .info-item {
+            text-align: center;
+        }
+        .info-box .info-item strong {
+            display: block;
+            color: #A8E6E2;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+        .info-box .info-item span {
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1><span>Klotski</span></h1>
+        <p class="subtitle">Classic Sliding Block Puzzle</p>
+        <div class="badge">50 Puzzles — From Ancient China to Your Fingertips</div>
+    </div>
+
+    <div class="screenshots-section">
+        <h2>Gameplay</h2>
+        <div class="screenshots-grid">
+            <div class="screenshot-card">
+                <img src="screenshots_65/01_menu.png" alt="Main Menu">
+                <div class="label">Main Menu</div>
+            </div>
+            <div class="screenshot-card">
+                <img src="screenshots_65/02_level_select.png" alt="Level Select">
+                <div class="label">Level Select</div>
+            </div>
+            <div class="screenshot-card">
+                <img src="screenshots_65/03_gameplay.png" alt="Gameplay">
+                <div class="label">Sliding Puzzle</div>
+            </div>
+            <div class="screenshot-card">
+                <img src="screenshots_65/04_victory.png" alt="Victory">
+                <div class="label">Victory Screen</div>
+            </div>
+            <div class="screenshot-card">
+                <img src="screenshots_65/05_settings.png" alt="Settings">
+                <div class="label">Settings</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="features-section">
+        <div class="inner">
+            <h2>Features</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>Classic Puzzle</h3>
+                    <p>Slide blocks to guide the King piece to the exit. A centuries-old brain teaser in your pocket.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>50 Levels</h3>
+                    <p>From beginner-friendly to expert-level challenges across 6 difficulty tiers.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Star Ratings</h3>
+                    <p>Earn up to 3 stars per level by solving in fewer moves. 150 stars to collect!</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Undo & Reset</h3>
+                    <p>Made a wrong move? Undo instantly or restart the puzzle with one tap.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Haptic Feedback</h3>
+                    <p>Feel every slide and victory with satisfying haptic responses.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>100% Offline</h3>
+                    <p>No ads, no in-app purchases, no internet required. Pure puzzle-solving.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="description-section">
+        <div class="inner">
+            <h2>About the Game</h2>
+            <p>Klotski is a classic sliding block puzzle with roots in ancient China. Your goal is simple: slide the red King block to the exit at the bottom of the board. But with limited space and many blocks in the way, every move counts.</p>
+            <p>With 50 handcrafted levels ranging from easy warm-ups to brain-bending expert challenges, Klotski offers hours of satisfying puzzle-solving. Each level has an optimal solution — can you find it and earn all 3 stars?</p>
+            <p>The intuitive swipe controls make it easy to pick up, while the increasingly complex layouts ensure there's always a new challenge ahead. Track your progress with the star rating system and beat your best move count.</p>
+        </div>
+    </div>
+
+    <div class="info-box">
+        <h3>App Information</h3>
+        <div class="info-grid">
+            <div class="info-item">
+                <strong>Genre</strong>
+                <span>Puzzle / Board</span>
+            </div>
+            <div class="info-item">
+                <strong>Compatibility</strong>
+                <span>iOS 13.0+</span>
+            </div>
+            <div class="info-item">
+                <strong>Age Rating</strong>
+                <span>4+</span>
+            </div>
+            <div class="info-item">
+                <strong>Size</strong>
+                <span>Lightweight</span>
+            </div>
+            <div class="info-item">
+                <strong>Languages</strong>
+                <span>English</span>
+            </div>
+            <div class="info-item">
+                <strong>Privacy</strong>
+                <span>No Data Collection</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
